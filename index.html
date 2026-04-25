@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHAIL Studio v0.1</title>
+  <style>
+    :root {
+      --yellow: #ffd400;
+      --black: #050505;
+      --white: #ffffff;
+      --gray: #171717;
+      --line: rgba(0,0,0,0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--yellow);
+      color: var(--black);
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 28px 48px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: stretch;
+      border-bottom: 5px solid var(--black);
+      padding-bottom: 28px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(64px, 10vw, 132px);
+      line-height: 0.82;
+      letter-spacing: -5px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .brand .subtitle {
+      margin-top: 18px;
+      display: inline-block;
+      background: var(--black);
+      color: var(--yellow);
+      padding: 12px 18px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero-card {
+      border-left: 4px solid var(--black);
+      padding-left: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 280px;
+    }
+
+    .hero-card h2 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 0.98;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .tagline {
+      margin-top: 22px;
+      font-size: 24px;
+      font-weight: 800;
+      max-width: 560px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      border: 3px solid var(--black);
+      padding: 10px 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: transparent;
+    }
+
+    .bridge {
+      margin: 34px 0;
+      background: var(--black);
+      color: var(--yellow);
+      border-radius: 18px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 22px;
+      align-items: center;
+      text-align: center;
+      box-shadow: 12px 12px 0 rgba(0,0,0,0.18);
+    }
+
+    .bridge strong {
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .arrow {
+      font-size: 54px;
+      font-weight: 900;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 38px 0 18px;
+    }
+
+    .section-title h3 {
+      margin: 0;
+      font-size: 34px;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .version {
+      background: var(--black);
+      color: var(--yellow);
+      padding: 8px 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .dictionary {
+      border: 4px solid var(--black);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .term {
+      display: grid;
+      grid-template-columns: 84px 260px 1fr;
+      border-bottom: 3px solid var(--black);
+      min-height: 86px;
+      align-items: center;
+    }
+
+    .term:last-child { border-bottom: 0; }
+
+    .num {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      border-right: 3px solid var(--black);
+    }
+
+    .word {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      background: var(--black);
+      color: var(--yellow);
+      font-size: 34px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .definition {
+      padding: 18px 24px;
+      font-size: 20px;
+      line-height: 1.28;
+      font-weight: 700;
+    }
+
+    .studio {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .panel {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 24px;
+      min-height: 300px;
+      box-shadow: 10px 10px 0 rgba(0,0,0,0.18);
+    }
+
+    .panel h3 {
+      color: var(--yellow);
+      margin: 0 0 14px;
+      font-size: 24px;
+      text-transform: uppercase;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      background: #101010;
+      color: var(--white);
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 15px;
+      line-height: 1.4;
+      outline: none;
+    }
+
+    button {
+      margin-top: 14px;
+      width: 100%;
+      background: var(--yellow);
+      color: var(--black);
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 17px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .output-box {
+      background: #101010;
+      border: 2px solid #333;
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 190px;
+      font-size: 15px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .quote {
+      margin-top: 36px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .quote .big {
+      font-size: clamp(34px, 5vw, 62px);
+      line-height: 1.02;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .quote .big span {
+      color: var(--yellow);
+    }
+
+    .quote p {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.35;
+      color: #e8e8e8;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-weight: 900;
+      text-transform: uppercase;
+      border-top: 4px solid var(--black);
+      padding-top: 18px;
+    }
+
+    @media (max-width: 850px) {
+      .hero, .studio, .quote { grid-template-columns: 1fr; }
+      .hero-card { border-left: 0; padding-left: 0; border-top: 4px solid var(--black); padding-top: 24px; }
+      .bridge { grid-template-columns: 1fr; }
+      .arrow { transform: rotate(90deg); }
+      .term { grid-template-columns: 64px 1fr; }
+      .definition { grid-column: 1 / -1; border-top: 3px solid var(--black); }
+      .word { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="brand">
+        <h1>CHAIL</h1>
+        <div class="subtitle">Clinical AI Language</div>
+      </div>
+      <div class="hero-card">
+        <div>
+          <h2>A shared language for defining AI behavior in clinical care.</h2>
+          <p class="tagline">Bridging clinical workflows, quality improvement logic, and AI processes.</p>
+        </div>
+        <div class="pill-row">
+          <div class="pill">Clarity</div>
+          <div class="pill">Safety</div>
+          <div class="pill">Trust</div>
+          <div class="pill">Reproducibility</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bridge" aria-label="Bridge statement">
+      <strong>Clinical Workflows</strong>
+      <div class="arrow">↔</div>
+      <strong>AI Processes</strong>
+    </section>
+
+    <div class="section-title">
+      <h3>Core Vocabulary</h3>
+      <div class="version">v0.1 Conceptual Skeleton</div>
+    </div>
+
+    <section class="dictionary">
+      <div class="term"><div class="num">01</div><div class="word">Task</div><div class="definition">The single action the AI performs.</div></div>
+      <div class="term"><div class="num">02</div><div class="word">Role</div><div class="definition">The function the AI serves in the workflow.</div></div>
+      <div class="term"><div class="num">03</div><div class="word">Data</div><div class="definition">The exact inputs the AI is permitted to use.</div></div>
+      <div class="term"><div class="num">04</div><div class="word">Context</div><div class="definition">The clinical situation where the AI operates.</div></div>
+      <div class="term"><div class="num">05</div><div class="word">Constraints</div><div class="definition">What the AI is explicitly not allowed to do.</div></div>
+      <div class="term"><div class="num">06</div><div class="word">Output</div><div class="definition">The required format, structure, and audience of the result.</div></div>
+      <div class="term"><div class="num">07</div><div class="word">Human Review</div><div class="definition">Where a human must review or approve AI output.</div></div>
+      <div class="term"><div class="num">08</div><div class="word">Failsafe</div><div class="definition">What the AI must do when uncertainty, error, or risk is detected.</div></div>
+    </section>
+
+    <div class="section-title">
+      <h3>CHAIL Studio Skeleton</h3>
+      <div class="version">One-file demo</div>
+    </div>
+
+    <section class="studio">
+      <div class="panel">
+        <h3>1. Define Behavior</h3>
+        <textarea id="spec">TASK: summarize
+ROLE: documentation assistant
+DATA: provided clinical text only
+CONTEXT: outpatient clinical care
+CONSTRAINTS: no diagnosis; no medication changes; no speculation
+OUTPUT: four bullet summary for clinician review
+HUMAN REVIEW: required before use
+FAILSAFE: state uncertainty if data are missing</textarea>
+        <button onclick="validateSpec()">Check CHAIL Skeleton</button>
+      </div>
+      <div class="panel">
+        <h3>2. Validation Output</h3>
+        <div id="output" class="output-box">Click “Check CHAIL Skeleton” to see whether the core terms are present.</div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <div class="big">Same input.<br><span>Same clinical meaning.</span><br>That is the standard.</div>
+      <p>CHAIL is not a replacement for clinicians. It is a structure for making AI behavior clearer, safer, and easier to audit before it reaches clinical workflows.</p>
+    </section>
+
+    <footer>
+      <div>CHAIL v0.1</div>
+      <div>Define behavior. Reduce ambiguity. Build trust.</div>
+    </footer>
+  </main>
+
+  <script>
+    function validateSpec() {
+      const text = document.getElementById('spec').value.toUpperCase();
+      const required = ['TASK', 'ROLE', 'DATA', 'CONTEXT', 'CONSTRAINTS', 'OUTPUT', 'HUMAN REVIEW', 'FAILSAFE'];
+      const missing = required.filter(term => !text.includes(term));
+      const present = required.filter(term => text.includes(term));
+
+      let result = 'CHAIL v0.1 Skeleton Check\n\n';
+      result += 'Present terms:\n' + present.map(t => '✓ ' + t).join('\n') + '\n\n';
+
+      if (missing.length === 0) {
+        result += 'Result: PASS\nAll 8 core terms are present.\n\nNext step: connect this skeleton to a fixed output schema and model settings.';
+      } else {
+        result += 'Missing terms:\n' + missing.map(t => '✕ ' + t).join('\n') + '\n\n';
+        result += 'Result: INCOMPLETE\nAdd missing terms before using the spec.';
+      }
+
+      document.getElementById('output').textContent = result;
+    }
+  </script>
+</body>
+</html>
